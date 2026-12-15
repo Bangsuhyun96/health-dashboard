@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>저축·투자 플랜 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#edf0f3; --panel:#ffffff; --ink:#18212b; --muted:#5b6672; --line:#d4dae1; --soft:#e4e9ee;
+  --acc:#20584f; --acc-soft:#e1efec; --on-acc:#ffffff;
+  --good:#1f7a4d; --warn:#a14a0b;
+  --c-save:#1d64c8; --c-dep:#20584f; --c-etf:#7e3ab0;
+  --f-display:"Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#11161c; --panel:#19212a; --ink:#e7ecf1; --muted:#9aa6b2; --line:#2b3540; --soft:#212b35;
+  --acc:#6cc2b0; --acc-soft:#1d2e2a; --on-acc:#0d1513; --good:#5fd39a; --warn:#f2a868;
+  --c-save:#7fb2ff; --c-dep:#6cc2b0; --c-etf:#c79bf0; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:960px;margin:0 auto;display:grid;gap:20px;padding-top:20px}
+header{padding-top:26px;display:grid;gap:6px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:70ch}
+h2{font-size:19px;margin:0;text-wrap:balance}
+h3{font-size:13px;margin:0;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px;min-width:0;align-content:start}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.tiles{grid-template-columns:1fr}}
+.tile{border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.tile .amt{font-family:var(--f-mono);font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.tile .amt small{font-size:14px;color:var(--muted);font-family:var(--f-body);font-weight:500}
+.tile ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:3px}
+.t-save{--tc:var(--c-save)} .t-dep{--tc:var(--c-dep)} .t-etf{--tc:var(--c-etf)}
+.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--soft)}
+.bar span{display:block;height:100%}
+
+.steps{margin:0;padding-left:20px;display:grid;gap:6px}
+.rep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.rep{grid-template-columns:1fr}}
+.rep > div{background:var(--soft);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}
+.rep .day{font-family:var(--f-mono);font-weight:600;font-size:18px}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.d{white-space:nowrap;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td.d .wd{font-family:var(--f-body);color:var(--muted);font-size:12px;margin-left:2px}
+tr.mat td{background:var(--acc-soft)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:4px;color:var(--panel);background:var(--tc)}
+.tag.save{--tc:var(--c-save)} .tag.dep{--tc:var(--c-dep)} .tag.etf{--tc:var(--c-etf)} .tag.mat{--tc:var(--warn)}
+td ul{margin:0;padding-left:16px;display:grid;gap:2px}
+
+.chk{margin:0;padding-left:20px;display:grid;gap:6px}
+.est{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.est{grid-template-columns:1fr}}
+.est > div{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.est .v{font-family:var(--f-mono);font-size:20px;font-weight:600}
+.up{color:var(--good)} .dn{color:var(--warn)}
+.foot ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px;color:var(--muted)}
+.foot a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>저축·투자 플랜 2027</h1>
+  <p class="lead">2027년 1월 1일 시작 · 1년 · 매달 적금 50만원, 예금 60만원, ETF 40만원. 예금은 만기마다 다시 굴리고 ETF는 팔지 않고 보유합니다.</p>
+</header>
+
+<section class="panel" aria-labelledby="h-alloc">
+  <h2 id="h-alloc">매달 넣는 돈 <span class="badge num">150만원</span></h2>
+  <div class="bar" role="img" aria-label="적금 50만원, 예금 60만원, ETF 40만원">
+    <span style="width:33.3%;background:var(--c-save)"></span>
+    <span style="width:40%;background:var(--c-dep)"></span>
+    <span style="width:26.7%;background:var(--c-etf)"></span>
+  </div>
+  <div class="tiles">
+    <div class="tile t-save">
+      <h3>적금 · 매달 25일</h3>
+      <div class="amt">50<small> 만원</small></div>
+      <ul>
+        <li>청년미래적금 (월 한도 50만원 · 3년)</li>
+        <li>자동이체</li>
+      </ul>
+    </div>
+    <div class="tile t-dep">
+      <h3>예금 사다리 · 매달 1일</h3>
+      <div class="amt">60<small> 만원</small></div>
+      <ul>
+        <li>저축은행 6개월 정기예금 30만원</li>
+        <li>저축은행 12개월 정기예금 30만원</li>
+      </ul>
+    </div>
+    <div class="tile t-etf">
+      <h3>주식 ETF · 매달 1일</h3>
+      <div class="amt">40<small> 만원</small></div>
+      <ul>
+        <li>S&amp;P500 ETF (국내 상장) 25만원</li>
+        <li>코스피200 ETF 15만원</li>
+        <li>일반 증권계좌 · 매도 없음</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h-repeat">
+  <h2 id="h-repeat">달력 반복 일정</h2>
+  <div class="rep">
+    <div>
+      <span class="day">매달 25일</span>
+      <span>적금 50만원 자동이체 확인</span>
+      <p class="note">25일이 주말이나 공휴일이면 은행 규정에 따라 이체일이 바뀝니다.</p>
+    </div>
+    <div>
+      <span class="day">매달 1일 · 오전 10시</span>
+      <ol class="steps">
+        <li>6개월 예금 30만원 가입 → 만기일 일정 추가</li>
+        <li>12개월 예금 30만원 가입 → 만기일 일정 추가</li>
+        <li>S&amp;P500 ETF 25만원 매수</li>
+        <li>코스피200 ETF 15만원 매수</li>
+      </ol>
+      <p class="note">1일이 휴일이면 다음 영업일에 합니다. ETF는 장 시간(09:00~15:30)에만 살 수 있습니다. 1주 단위라 남는 돈은 다음 달에 합칩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h-cal">
+  <h2 id="h-cal">2027년 날짜별 일정</h2>
+  <p class="note">색칠된 줄은 예금 만기일입니다. 만기금(원금+이자)은 그날 바로 같은 기간 예금에 다시 넣습니다. 만기일이 휴일이면 다음 영업일에 지급됩니다.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>날짜</th><th>할 일</th></tr></thead>
+      <tbody id="cal"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h-rule">
+  <h2 id="h-rule">매번 지킬 것</h2>
+  <ul class="chk">
+    <li>예금 가입 전 금융감독원 "금융상품 한눈에"에서 그 달 6개월·12개월 최고금리 확인</li>
+    <li>만기 자동 재예치는 끄고, 만기 때 직접 다시 넣기</li>
+    <li>금융사 1곳당 원금과 이자를 합쳐 1억원 이하 (예금자보호 한도)</li>
+    <li>예금은 중도해지하면 약정 금리 대신 중도해지 금리가 붙음. 만기 전에 깨지 않기</li>
+    <li>2028년부터는 6개월·12개월 예금 만기가 매달 하나씩 돌아옴. 같은 규칙으로 다시 넣기</li>
+  </ul>
+</section>
+
+<section class="panel" aria-labelledby="h-est">
+  <h2 id="h-est">1년 뒤 예상 <span class="badge">적금 제외 원금 1,200만원</span></h2>
+  <div class="est">
+    <div>
+      <h3>예금 720만원</h3>
+      <span class="v">+10만 ~ 13만원</span>
+      <p class="note">원금 보장 · 세후 · 1년 시점까지 쌓인 이자. 금리 4.3% 가정.</p>
+    </div>
+    <div>
+      <h3>ETF 480만원</h3>
+      <span class="v"><span class="up">+22만원</span> / <span class="dn">−52만원</span></span>
+      <p class="note">시장이 1년에 +10%일 때 세후 / −20%일 때. 결과는 시장에 따라 달라집니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="panel foot" aria-labelledby="h-src">
+  <h2 id="h-src">기준과 근거</h2>
+  <ul>
+    <li>조사일 2026-12-15. 금리는 매주 바뀌므로 가입할 때 다시 확인합니다.</li>
+    <li>이자소득세 15.4% 원천징수 · 국내 상장 해외 ETF 매매차익도 15.4%</li>
+    <li>휴일은 법정 공휴일·대체공휴일 기준. 임시공휴일이 지정되면 하루 밀립니다.</li>
+    <li><a href="https://www.fntimes.com/html/view.php?ud=2026121222400026767c96e79780_18">저축은행 예금금리 12월 2주 (한국금융신문)</a></li>
+    <li><a href="https://www.fntimes.com/html/view.php?ud=2026120521485774507c96e79780_18">저축은행 예금금리 12월 1주 (한국금융신문)</a></li>
+    <li><a href="https://finlife.fss.or.kr/">금융감독원 금융상품 한눈에</a></li>
+  </ul>
+</footer>
+
+</div>
+<script>
+const EV = [
+  ["2027-01-04","new","1월 1일 휴일 → 다음 영업일","2027-07-05","2028-01-04"],
+  ["2027-02-01","new","","2027-08-02","2028-02-01"],
+  ["2027-03-02","new","3월 1일 휴일 → 다음 영업일","2027-09-02","2028-03-02"],
+  ["2027-04-01","new","","2027-10-01","2028-04-03"],
+  ["2027-05-03","new","5월 1일 토요일 → 다음 영업일","2027-11-03","2028-05-03"],
+  ["2027-06-01","new","","2027-12-01","2028-06-01"],
+  ["2027-07-01","new","","2028-01-03","2028-07-03"],
+  ["2027-07-05","mat","1월 6개월 예금","2028-01-05"],
+  ["2027-08-02","new","8월 1일 일요일 → 다음 영업일","2028-02-02","2028-08-02","2월 6개월 예금 만기금과 이번 달 30만원을 합쳐 6개월 예금 하나로"],
+  ["2027-09-01","new","","2028-03-02","2028-09-01"],
+  ["2027-09-02","mat","3월 6개월 예금","2028-03-02"],
+  ["2027-10-01","new","","2028-04-03","2028-10-02","4월 6개월 예금 만기금과 이번 달 30만원을 합쳐 6개월 예금 하나로"],
+  ["2027-11-01","new","","2028-05-02","2028-11-01"],
+  ["2027-11-03","mat","5월 6개월 예금","2028-05-03"],
+  ["2027-12-01","new","","2028-06-01","2028-12-01","6월 6개월 예금 만기금과 이번 달 30만원을 합쳐 6개월 예금 하나로"]
+];
+const WD = "일월화수목금토";
+const wd = s => WD[new Date(s + "T00:00:00").getDay()];
+const fmt = s => `${s.slice(5).replace("-", ".")}<span class="wd">(${wd(s)})</span>`;
+const tb = document.getElementById("cal");
+for (const e of EV) {
+  const tr = document.createElement("tr");
+  let body;
+  if (e[1] === "mat") {
+    tr.className = "mat";
+    body = `<span class="tag mat">만기</span>${e[2]} 만기 → 원금+이자를 새 6개월 예금에 (만기 ${e[3]})`;
+  } else {
+    const merge = e[5] ? `<li>${e[5]}</li>` : "";
+    body = (e[2] ? `<span class="note">${e[2]}</span>` : "") + `<ul>
+      <li><span class="tag dep">예금</span>6개월 30만원 (만기 ${e[3]})</li>
+      <li><span class="tag dep">예금</span>12개월 30만원 (만기 ${e[4]})</li>
+      <li><span class="tag etf">ETF</span>S&amp;P500 25만원 · 코스피200 15만원</li>${merge}
+    </ul>`;
+  }
+  tr.innerHTML = `<td class="d">${fmt(e[0])}</td><td>${body}</td>`;
+  tb.appendChild(tr);
+}
+</script>
+</body>
+</html>
